@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gemma-weather"
+version = "0.1.0"
+description = "POC: FunctionGemma fine-tuned over cached Open-Meteo forecast data."
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.29",
+    "httpx>=0.27",
+    "apscheduler>=3.10",
+    "pydantic>=2.6",
+]
+
+[project.optional-dependencies]
+# Real model inference. Not required for the stub path used in tests.
+model = [
+    "transformers>=4.45",
+    "torch>=2.2",
+    "huggingface-hub>=0.24",
+]
+# Training. Mirrors docs/03's dependency list. Not installed by default.
+train = [
+    "transformers>=4.45",
+    "torch>=2.2",
+    "trl>=0.12",
+    "datasets>=2.20",
+    "accelerate>=0.33",
+    "evaluate>=0.4",
+    "protobuf",
+    "sentencepiece",
+    "tensorboard",
+]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+asyncio_mode = "auto"

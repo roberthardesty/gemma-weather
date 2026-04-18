@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtualenvs
+.venv/
+venv/
+env/
+
+# Generated training artifacts — regenerate, don't commit.
+training/dataset/
+training/adapters/
+training/runs/
+*.jsonl
+
+# TRL / Transformers / TensorBoard caches
+runs/
+checkpoint-*/
+wandb/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
